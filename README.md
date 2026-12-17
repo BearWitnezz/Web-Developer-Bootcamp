@@ -1,8 +1,6 @@
 # Web-Developer-Bootcamp
 Student of Colt Steele
 
-John (BearWitnezz) is working through Colt Steele's The Web Developer Bootcamp, Sections 1-29. Started Dec 16, 2026.
-
 📚 **[Home and Web Dev Projects](https://bearwitnezz.github.io/Web-Developer-Bootcamp/)**
 
 ## Study page
