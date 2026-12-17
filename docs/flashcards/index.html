@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1b2a'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23F7DF1E'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+<title>Web Developer Bootcamp: Study Deck</title>
+<style>
+:root{--bg:#0d1b2a;--panel:#16293d;--panel2:#1d3349;--line:#2c4663;--html:#E34F26;--htmlL:#ff8a5c;--css:#1572B6;--cssL:#4aa3e0;--js:#F7DF1E;--text:#e6edf5;--muted:#93a6bd;--sans:"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:"JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 12px;background-color:var(--bg);background-image:linear-gradient(rgba(74,163,224,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(74,163,224,.06) 1px,transparent 1px),radial-gradient(ellipse 70% 40% at 15% 0%,rgba(227,79,38,.16),transparent 60%),radial-gradient(ellipse 60% 40% at 90% 5%,rgba(21,114,182,.28),transparent 60%);background-size:32px 32px,32px 32px,auto,auto;background-attachment:fixed}
+body::before{content:"</>";position:fixed;right:-2vw;bottom:-8vh;font-family:var(--mono);font-weight:700;font-size:min(42vw,420px);line-height:1;color:rgba(247,223,30,.035);pointer-events:none;z-index:0}
+body>*{position:relative;z-index:1}
+.brand{margin:26px 0 6px;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);background:rgba(22,41,61,.8);border-radius:6px;padding:5px 12px}
+.brand b{color:var(--htmlL);font-weight:500}
+.brand i{color:var(--js);font-style:normal}
+.brand u{color:var(--cssL);text-decoration:none}
+h1{margin:10px 0 4px;font-size:2rem;font-weight:800;letter-spacing:-.3px}
+h1 span{color:var(--js)}
+.sub{color:var(--muted);margin:0 0 18px}
+.tabs{display:flex;gap:0;background:#0a1622;padding:4px;border-radius:8px;margin-bottom:16px;border:1px solid var(--line)}
+.tabs button{background:none;border:none;color:var(--muted);padding:9px 22px;border-radius:6px;font-family:var(--mono);font-size:.88rem;cursor:pointer;font-weight:600}
+.tabs button.on{background:var(--panel2);color:var(--js);box-shadow:inset 0 -2px 0 var(--js)}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px;max-width:900px}
+.days button,.controls button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-family:var(--mono);font-size:.85rem;cursor:pointer;transition:.15s}
+.days button:hover,.controls button:hover{border-color:var(--cssL);color:#fff}
+.days button.on{background:var(--css);color:#fff;border-color:var(--cssL);font-weight:600}
+button:focus-visible{outline:2px solid var(--js);outline-offset:2px}
+.scene{width:min(660px,94vw);height:380px;perspective:1400px;cursor:pointer;filter:drop-shadow(0 22px 40px rgba(0,0,0,.5))}
+.card{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:78px 40px 48px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:1.35rem;line-height:1.55;overflow:hidden}
+.face::before{content:"";position:absolute;top:0;left:0;right:0;height:40px;background-color:#0a1622;background-image:radial-gradient(circle at 18px 20px,var(--html) 0 5.5px,transparent 6px),radial-gradient(circle at 36px 20px,var(--js) 0 5.5px,transparent 6px),radial-gradient(circle at 54px 20px,#3fb950 0 5.5px,transparent 6px);border-bottom:1px solid var(--line)}
+.face::after{position:absolute;top:8px;left:76px;right:16px;height:24px;line-height:24px;border-radius:12px;background:#122436;border:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--muted);text-align:left;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.front{background:linear-gradient(180deg,#172c42,#122436);border:1px solid var(--line);border-top:3px solid var(--html)}
+.front::after{content:"</>  study-deck / question.html"}
+.back{background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(74,163,224,.07) 31px 32px),linear-gradient(180deg,#13283b,#0f2133);border:1px solid var(--line);border-top:3px solid var(--cssL);transform:rotateY(180deg)}
+.back::after{content:"</>  study-deck / answer.css"}
+.tag{position:absolute;top:50px;left:18px;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--htmlL)}
+.back .tag{color:var(--cssL)}
+.hint{position:absolute;bottom:14px;font-family:var(--mono);font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.hint::before{content:"// "}
+code{background:rgba(247,223,30,.1);color:var(--js);border:1px solid rgba(247,223,30,.22);padding:1px 6px;border-radius:4px;font-family:var(--mono);font-size:.88em}
+.controls{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap;justify-content:center}
+.controls .primary{background:var(--html);color:#fff;font-weight:700;border-color:var(--htmlL)}
+.controls .primary:hover{background:#f0603a;color:#fff}
+.count{color:var(--muted);margin-bottom:6px;font-family:var(--mono);font-size:.82rem}
+.bar{width:min(660px,94vw);height:6px;background:#0a1622;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:30px}
+.bar div{height:100%;background:linear-gradient(90deg,var(--html),var(--js),var(--cssL));transition:width .3s}
+.keys{color:var(--muted);font-family:var(--mono);font-size:.75rem;margin-bottom:30px}
+#flashView{display:flex;flex-direction:column;align-items:center}
+#quizView{display:flex;flex-direction:column;align-items:center;width:100%}
+.hidden{display:none!important}
+.quiz{position:relative;width:min(700px,94vw);background:linear-gradient(180deg,#172c42,#122436);border:1px solid var(--line);border-top:3px solid var(--cssL);border-radius:12px;padding:64px 28px 26px;box-shadow:0 22px 40px rgba(0,0,0,.5);margin-bottom:30px}
+.quiz::before{content:"";position:absolute;top:0;left:0;right:0;height:38px;background-color:#0a1622;background-image:radial-gradient(circle at 18px 19px,var(--html) 0 5.5px,transparent 6px),radial-gradient(circle at 36px 19px,var(--js) 0 5.5px,transparent 6px),radial-gradient(circle at 54px 19px,#3fb950 0 5.5px,transparent 6px);border-bottom:1px solid var(--line);border-radius:9px 9px 0 0}
+.quiz::after{content:"</>  study-deck / quiz.js";position:absolute;top:7px;left:76px;right:16px;height:24px;line-height:24px;border-radius:12px;background:#122436;border:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--muted);padding:0 12px;white-space:nowrap;overflow:hidden}
+.qtext{font-size:1.22rem;line-height:1.55;margin-bottom:20px}
+pre{background:#0a1622;border:1px solid var(--line);border-left:3px solid var(--js);border-radius:6px;padding:14px 16px;font-family:var(--mono);font-size:.95rem;color:#f3e9a0;text-align:left;white-space:pre;overflow-x:auto}
+.choice{display:block;width:100%;text-align:left;background:#0d1d2d;border:1px solid var(--line);color:var(--text);padding:13px 16px;border-radius:8px;margin:8px 0;font-size:1rem;cursor:pointer;font-family:var(--mono);transition:.15s}
+.choice:hover:not(:disabled){border-color:var(--cssL);background:#12283c}
+.choice.right{background:#103a24;border-color:#3fb950}
+.choice.wrong{background:#4a1a14;border-color:var(--html)}
+.choice:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 16px;border-radius:8px;line-height:1.5}
+.fb.ok{background:rgba(63,185,80,.14);border:1px solid #3fb950}
+.fb.no{background:rgba(227,79,38,.16);border:1px solid var(--html)}
+.qhead{display:flex;justify-content:space-between;color:var(--muted);font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px}
+.qnav{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.qnav button{background:var(--html);color:#fff;border:1px solid var(--htmlL);border-radius:6px;padding:10px 20px;font-weight:700;font-size:.95rem;font-family:var(--sans);cursor:pointer}
+.qnav button.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line);font-weight:500}
+.score{font-family:var(--mono);font-size:3rem;font-weight:700;text-align:center;color:var(--js)}
+.miss{background:#0d1d2d;border-left:3px solid var(--html);padding:10px 14px;border-radius:6px;margin:8px 0;line-height:1.5}
+.best{color:var(--muted);font-family:var(--mono);font-size:.72rem;margin-left:6px}
+.days button.on .best{color:#dbeafe}
+@media (max-width:520px){h1{font-size:1.55rem}.face{font-size:1.15rem;padding:80px 20px 46px}.quiz{padding:60px 16px 20px}.face::after,.quiz::after{left:70px}}
+</style></head><body>
+<div class="brand"><b>&lt;html&gt;</b> <u>css</u> <i>js</i> · web dev study</div>
+<h1>Web Developer Bootcamp <span>Study Deck</span></h1>
+<div class="sub" id="sub">Click the card (or press Space) to flip it</div>
+<div class="tabs"><button id="tabF" class="on" onclick="tab('f')">Flashcards</button><button id="tabQ" onclick="tab('q')">Pop Quiz</button></div>
+<div class="days" id="days"></div>
+<div id="flashView">
+<div class="scene" onclick="flip()"><div class="card" id="card">
+  <div class="face front"><div class="tag" id="tagF"></div><div id="q"></div><div class="hint">Question</div></div>
+  <div class="face back"><div class="tag" id="tagB"></div><div id="a"></div><div class="hint">Answer</div></div>
+</div></div>
+<div class="controls">
+  <button onclick="move(-1)">&larr; Prev</button>
+  <button class="primary" onclick="flip()">Flip</button>
+  <button onclick="move(1)">Next &rarr;</button>
+  <button onclick="shuffle()">&#x1F500; Shuffle</button>
+</div>
+<div class="controls">
+  <button class="ghost" onclick="copyDone()">Copy completion for Practice Coach</button>
+  <button onclick="markAll()">Mark all as reviewed</button>
+  <button onclick="resetDone()">Reset progress</button>
+</div>
+<div class="count" id="done"></div>
+<div class="count" id="count"></div>
+<div class="bar"><div id="bar"></div></div>
+<div class="keys">Keys: &larr; / &rarr; to move, Space to flip, S to shuffle</div>
+</div>
+<div id="quizView" class="hidden"><div class="days" id="qdays"></div><div class="quiz" id="quiz"></div></div>
+<script>
+const DECKS=[];
+const QUIZZES=[];
+let sel=new Set(['all']),list=[],i=0,seen=new Set();
+const ck=k=>k.section+'|'+k.q;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/ \/ (?=<code>)/g,'<br>');
+function buildDays(){const d=document.getElementById('days');d.innerHTML='';
+ const mk=(label,key)=>{const b=document.createElement('button');b.textContent=label;b.className=sel.has(key)?'on':'';
+  b.onclick=()=>{if(key==='all'){sel=new Set(['all'])}else{sel.delete('all');sel.has(key)?sel.delete(key):sel.add(key);if(!sel.size)sel.add('all')}buildDays();load()};d.appendChild(b)};
+ mk('All sections','all');DECKS.forEach(x=>mk('Section '+x.section,x.section));}
+function load(){list=[];DECKS.forEach(x=>{if(sel.has('all')||sel.has(x.section))x.cards.forEach(c=>list.push({section:x.section,q:c[0],a:c[1]}))});i=0;show();}
+function show(){const c=document.getElementById('card');c.classList.remove('flipped');
+ if(!list.length){q.innerHTML='Decks appear as you finish sections<br><span style="font-size:.85em;color:var(--muted)">Your flashcards for each section will show up here.</span>';a.innerHTML='Decks appear as you finish sections';tagF.textContent=tagB.textContent='';count.textContent='';bar.style.width='0%';done.textContent='';return}
+ const k=list[i];setTimeout(()=>{a.innerHTML=fmt(k.a)},150);q.innerHTML=fmt(k.q);
+ tagF.textContent=tagB.textContent='Section '+k.section;
+ count.textContent=`Card ${i+1} of ${list.length}`;bar.style.width=((i+1)/list.length*100)+'%';upd();}
+function flip(){const c=document.getElementById('card');c.classList.toggle('flipped');if(c.classList.contains('flipped')&&list.length){seen.add(ck(list[i]));upd()}}
+function upd(){done.textContent='Reviewed '+list.filter(k=>seen.has(ck(k))).length+' of '+list.length+' cards (a card counts once you flip it)'}
+function resetDone(){seen=new Set();upd()}
+function markAll(){list.forEach(k=>seen.add(ck(k)));upd()}
+function copyDone(){const n=list.filter(k=>seen.has(ck(k))).length,days=sel.has('all')?'all sections':'Section '+[...sel].sort((a,b)=>a-b).join(', ');const s=`Flashcards (${days}): ${n}/${list.length} reviewed\n`;navigator.clipboard.writeText(s).then(()=>alert('Copied! Paste it into the chat with Practice Coach.'),()=>prompt('Copy this:',s));}
+function move(n){if(!list.length)return;i=(i+n+list.length)%list.length;show()}
+function shuffle(){for(let j=list.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[list[j],list[r]]=[list[r],list[j]]}i=0;show()}
+document.addEventListener('keydown',e=>{if(mode!=='f')return;if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(e.key===' '){e.preventDefault();flip()}else if(e.key.toLowerCase()==='s')shuffle()});
+let mode='f',qd=null,qi=0,qs=[],qq=[],picked=null;
+function tab(m){mode=m;tabF.className=m==='f'?'on':'';tabQ.className=m==='q'?'on':'';
+ flashView.classList.toggle('hidden',m!=='f');days.classList.toggle('hidden',m!=='f');quizView.classList.toggle('hidden',m!=='q');
+ sub.textContent=m==='f'?'Click the card (or press Space) to flip it':'Pick a section and test yourself';if(m==='q')quizDays();}
+function best(d){return localStorage.getItem('webdev-best-section-'+d)}
+function quizDays(){qdays.innerHTML='';if(!QUIZZES.length){quiz.innerHTML='<div class="qtext">Quizzes appear as you finish sections.</div>';return}
+ QUIZZES.forEach(z=>{const b=document.createElement('button');b.className=qd===z.section?'on':'';
+  const bs=best(z.section);b.innerHTML='Section '+z.section+(bs?'<span class="best">best '+bs+'</span>':'');b.onclick=()=>startQuiz(z.section);qdays.appendChild(b)});
+ if(qd===null)startQuiz(QUIZZES[QUIZZES.length-1].section);}
+const PIN=/^(all|none)\s+of\s+(the\s+)?(above|them|these)\b/i;
+function shuffleQ(q){const items=q.choices.map((c,i)=>({c,ok:i===q.answer}));const pin=items.filter(x=>PIN.test(String(x.c).trim()));const mov=items.filter(x=>!PIN.test(String(x.c).trim()));for(let j=mov.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[mov[j],mov[r]]=[mov[r],mov[j]]}const out=mov.concat(pin);return {q:q.q,choices:out.map(x=>x.c),answer:out.findIndex(x=>x.ok),explain:q.explain}}
+function startQuiz(d){qd=d;qi=0;qs=[];qq=(QUIZZES.find(x=>x.section===d).questions||[]).map(shuffleQ);quizDays();renderQ();}
+function qtext(s){const parts=s.split('\n\n');let h='<div>'+fmt(parts[0])+'</div>';if(parts.length>1)h+='<pre>'+esc(parts.slice(1).join('\n\n'))+'</pre>';return h}
+function renderQ(){const z=QUIZZES.find(x=>x.section===qd),Q=qq;picked=null;
+ if(qi>=Q.length)return results(z);const k=Q[qi];
+ let h=`<div class="qhead"><span>Section ${qd} pop quiz</span><span>Question ${qi+1} of ${Q.length}</span></div><div class="qtext">${qtext(k.q)}</div>`;
+ k.choices.forEach((c,n)=>h+=`<button class="choice" onclick="pick(${n})">${String.fromCharCode(65+n)}. ${esc(c)}</button>`);
+ h+='<div id="fb"></div><div class="qnav"><button id="nxt" class="hidden" onclick="qi++;renderQ()">Next &rarr;</button></div>';quiz.innerHTML=h;}
+function pick(n){if(picked!==null)return;picked=n;const k=qq[qi],ok=n===k.answer;
+ const bs=quiz.querySelectorAll('.choice');bs.forEach((b,j)=>{b.disabled=true;if(j===k.answer)b.classList.add('right');else if(j===n)b.classList.add('wrong')});
+ qs.push({q:k.q,ok,yours:k.choices[n],right:k.choices[k.answer]});
+ fb.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct!':'Not quite.'}</b> ${fmt(k.explain||'')}</div>`;nxt.classList.remove('hidden');}
+function results(z){const right=qs.filter(x=>x.ok).length,tot=qs.length,pct=right+'/'+tot;
+ const prev=best(z.section);if(!prev||right>parseInt(prev))localStorage.setItem('webdev-best-section-'+z.section,pct);
+ const misses=qs.filter(x=>!x.ok);let h=`<div class="qhead"><span>Section ${z.section} results</span><span></span></div><div class="score">${pct}</div>`;
+ h+=`<div style="text-align:center;color:var(--muted);margin:6px 0 16px">${right===tot?'Perfect score!':right>=tot*.7?'Nice work. Review the misses below.':'Worth another pass on these.'}</div>`;
+ misses.forEach(m=>h+=`<div class="miss">${qtext(m.q)}<div style="margin-top:6px">Your answer: <b>${esc(m.yours)}</b><br>Correct: <b>${esc(m.right)}</b></div></div>`);
+ h+='<div class="qnav"><button class="ghost" onclick="copyRes()">Copy results for Practice Coach</button><button onclick="startQuiz(qd)">Retake</button></div>';
+ quiz.innerHTML=h;quizDays();}
+function copyRes(){const right=qs.filter(x=>x.ok).length;let s=`Section ${qd} pop quiz: ${right}/${qs.length}\n`;
+ qs.filter(x=>!x.ok).forEach(m=>s+=`MISSED: ${m.q.replace(/\n+/g,' | ')} -> I said "${m.yours}", correct is "${m.right}"\n`);
+ navigator.clipboard.writeText(s).then(()=>alert('Copied! Paste it into the chat with Practice Coach.'),()=>prompt('Copy this:',s));}
+buildDays();load();
+</script></body></html>
