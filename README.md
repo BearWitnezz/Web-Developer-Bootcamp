@@ -1,2 +1,2 @@
 # Web-Developer-Bootcamp
-Student of Colt Steele.
+Student of Colt Steele
