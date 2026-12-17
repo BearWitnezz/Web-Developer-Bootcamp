@@ -1,2 +1,2 @@
 # Web-Developer-Bootcamp
-My code and notes from Colt Steele's Web Developer Bootcamp
+Student of Colt Steele.
