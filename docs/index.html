@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Developer Bootcamp · Study Hub</title>
+  <meta name="description" content="Study deck and Brick by Brick tower for Colt Steele's Web Developer Bootcamp, Sections 1-29.">
+  <meta name="theme-color" content="#0d1b2a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1b2a;
+      --panel: #16293d;
+      --line: #2c4663;
+      --html: #E34F26;
+      --html-l: #ff8a5c;
+      --css: #1572B6;
+      --css-l: #4aa3e0;
+      --js: #F7DF1E;
+      --text: #e6edf5;
+      --muted: #93a6bd;
+      --sans: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(74, 163, 224, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 163, 224, 0.06) 1px, transparent 1px),
+        radial-gradient(ellipse 70% 40% at 15% 0%, rgba(227, 79, 38, 0.16), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 90% 5%, rgba(21, 114, 182, 0.28), transparent 60%);
+      background-size: 32px 32px, 32px 32px, auto, auto;
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "</>";
+      position: fixed;
+      right: -2vw;
+      bottom: -8vh;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: min(42vw, 420px);
+      line-height: 1;
+      color: rgba(247, 223, 30, 0.035);
+      pointer-events: none;
+    }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 10;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--js);
+      color: #0d1b2a;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip:focus { top: 12px; }
+
+    .wrap {
+      position: relative;
+      width: min(1040px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Browser-window frame around the header */
+    .window {
+      margin: 36px auto 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #172c42, #122436);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .titlebar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      height: 40px;
+      padding: 0 16px;
+      background: #0a1622;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dots { display: flex; gap: 7px; }
+    .dots span { width: 12px; height: 12px; border-radius: 50%; }
+    .dots span:nth-child(1) { background: var(--html); }
+    .dots span:nth-child(2) { background: var(--js); }
+    .dots span:nth-child(3) { background: #3fb950; }
+
+    .address {
+      flex: 1;
+      max-width: 420px;
+      height: 26px;
+      line-height: 24px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #122436;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .window-body { padding: 30px 32px 28px; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .eyebrow .h { color: var(--html-l); }
+    .eyebrow .c { color: var(--css-l); }
+    .eyebrow .j { color: var(--js); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    h1 span { color: var(--js); }
+
+    .lede {
+      margin: 12px 0 0;
+      max-width: 40rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .chip {
+      display: inline-block;
+      margin: 18px 0 0;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #0a1622;
+      color: var(--css-l);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 22px;
+      padding: 28px 0 10px;
+    }
+
+    .card {
+      --accent: var(--css-l);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #172c42, #122436);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--accent);
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--js);
+      outline-offset: 3px;
+    }
+
+    .card-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 36px;
+      padding: 0 14px;
+      background: #0a1622;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-bar .dots span { width: 9px; height: 9px; }
+
+    .file {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .card-body {
+      flex: 1;
+      padding: 22px 22px 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .card .desc {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .open {
+      margin: 16px 22px 22px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .card.tower .open { color: #0d1b2a; }
+
+    footer {
+      padding: 18px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer .wrap {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    footer p { margin: 6px 0; }
+
+    footer a {
+      color: var(--css-l);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(74, 163, 224, 0.5);
+    }
+
+    footer a:hover { color: var(--js); }
+
+    @media (max-width: 560px) {
+      .window { margin-top: 18px; }
+      .window-body { padding: 22px 18px; }
+    }
+
+    /* Web Dev Projects area */
+    .projects { padding: 18px 0 8px; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 4px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .section-head h2::before {
+      content: "</> ";
+      font-family: var(--mono);
+      color: var(--js);
+      font-size: 0.85em;
+    }
+
+    .section-head .count-chip {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .projects .grid { padding-top: 16px; }
+
+    .empty {
+      margin: 16px 0 0;
+      padding: 34px 22px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      background: rgba(10, 22, 34, 0.55);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty .big {
+      display: block;
+      margin-bottom: 6px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--html-l);
+    }
+
+    .empty p { margin: 0; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#grid">Skip to the pages</a>
+  <header class="wrap window">
+    <div class="titlebar" aria-hidden="true">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="address">&lt;/&gt; web-developer-bootcamp / study-hub</div>
+    </div>
+    <div class="window-body">
+      <p class="eyebrow"><span class="h">&lt;html&gt;</span> <span class="c">css</span> <span class="j">js</span> · Web Developer Bootcamp</p>
+      <h1>Web Dev <span>Study Hub</span></h1>
+      <p class="lede">My study pages for Colt Steele's Web Developer Bootcamp, front end, Sections 1 to 29. Pick a page to start.</p>
+      <p class="chip">sections 1-29 · front end</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="grid" id="grid">
+      <a class="card" href="flashcards/index.html" style="--accent: #4aa3e0">
+        <div class="card-bar" aria-hidden="true"><div class="dots"><span></span><span></span><span></span></div><span class="file">flashcards/index.html</span></div>
+        <div class="card-body">
+          <p class="badge">Study deck</p>
+          <h2>Flashcards &amp; Pop Quiz</h2>
+          <p class="desc">Flip cards and pop quizzes for each section I finish. Decks appear as I finish sections.</p>
+        </div>
+        <p class="open">Open study deck &rarr;</p>
+      </a>
+      <a class="card tower" href="pyramid/index.html" style="--accent: #F7DF1E">
+        <div class="card-bar" aria-hidden="true"><div class="dots"><span></span><span></span><span></span></div><span class="file">pyramid/index.html</span></div>
+        <div class="card-body">
+          <p class="badge">Progress</p>
+          <h2>Brick by Brick</h2>
+          <p class="desc">One brick for every section, stacked into a tower on the city skyline. Lay the next brick when I finish a section, all the way to Section 29.</p>
+        </div>
+        <p class="open">Open tower &rarr;</p>
+      </a>
+    </div>
+
+    <!-- ===================== WEB DEV PROJECTS =====================
+         To add a project, add one entry to the PROJECTS list in the
+         <script> at the bottom of this page. Nothing else to change.
+         ============================================================ -->
+    <section class="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Web Dev Projects</h2>
+        <span class="count-chip" id="projects-count"></span>
+      </div>
+      <div class="grid" id="projects-grid"></div>
+      <div class="empty" id="projects-empty">
+        <span class="big" aria-hidden="true">&lt;/&gt;</span>
+        <p>Projects show up here as you build them, starting soon.</p>
+      </div>
+      <noscript><p class="lede">The project list needs JavaScript to show.</p></noscript>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>These pages track my own studying for this course.</p>
+      <p><a href="flashcards/index.html">Flashcards</a> · <a href="pyramid/index.html">Brick by Brick</a> · <a href="#projects-title">Web Dev Projects</a></p>
+    </div>
+  </footer>
+  <script>
+    // ============================================================
+    // WEB DEV PROJECTS: add a project by adding one object here.
+    //
+    //   {
+    //     title: "Museum of Candy",          // shown on the card
+    //     section: 13,                      // course section number
+    //     description: "A candy landing page built with Bootstrap.",
+    //     url: "projects/museum-of-candy/index.html"   // relative link to the project
+    //   },
+    //
+    // Leave the list empty ([]) to show the "starting soon" message.
+    // ============================================================
+    const PROJECTS = [
+    ];
+
+    (function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      const empty = document.getElementById("projects-empty");
+      const count = document.getElementById("projects-count");
+      const accents = ["#ff8a5c", "#4aa3e0", "#F7DF1E"];
+
+      function safeUrl(url) {
+        if (typeof url !== "string" || url.trim() === "") return "";
+        const u = url.trim();
+        if (/^[a-z][a-z0-9+.-]*:/i.test(u) && !/^https?:/i.test(u)) return "";
+        if (u.startsWith("//")) return "";
+        return u;
+      }
+
+      function el(tag, cls, text) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text != null) node.textContent = text;
+        return node;
+      }
+
+      const list = Array.isArray(PROJECTS) ? PROJECTS.filter(Boolean) : [];
+      grid.replaceChildren();
+      empty.hidden = list.length > 0;
+      grid.hidden = list.length === 0;
+      count.textContent = list.length ? list.length + (list.length === 1 ? " project" : " projects") : "";
+
+      list.forEach(function (project, i) {
+        const href = safeUrl(project.url);
+        const card = el(href ? "a" : "div", "card");
+        if (href) card.href = href;
+        card.style.setProperty("--accent", accents[i % accents.length]);
+
+        const bar = el("div", "card-bar");
+        bar.setAttribute("aria-hidden", "true");
+        const dots = el("div", "dots");
+        dots.append(el("span"), el("span"), el("span"));
+        bar.append(dots, el("span", "file", href || "coming soon"));
+
+        const body = el("div", "card-body");
+        const hasSection = project.section !== undefined && project.section !== null && project.section !== "";
+        body.append(
+          el("p", "badge", hasSection ? "Section " + project.section : "Project"),
+          el("h2", null, project.title || "Untitled project"),
+          el("p", "desc", project.description || "")
+        );
+
+        card.append(bar, body, el("p", "open", href ? "Open project \u2192" : "Not linked yet"));
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+</html>
