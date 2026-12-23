@@ -1,0 +1,43 @@
+h2 {
+  color: #5fcffc;
+  background-color: rgb(89 151 0);
+}
+
+button {
+  color: magenta;
+  background-color: cyan;
+}
+
+p {
+  color: olive;
+}
+
+body {
+  background-color: #cc55ee;
+}
+
+h1 {
+  text-align: center;
+  font-weight: 1000;
+  text-decoration: green underline wavy;
+  letter-spacing: 15px;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+p {
+  line-height: 2;
+}
+
+h1 {
+  text-transform: uppercase;
+  font-family: monospace;
+  text-align: center;
+  font-weight: 100;
+  font-size: 40px;
+  letter-spacing: 20px;
+  text-decoration: plum underline wavy;
+}

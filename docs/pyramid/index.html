@@ -740,8 +740,8 @@
 
     const TOTAL = 29;
     const BASE = 3;
-    // Sections already finished before this page existed (Sections 1-2, done Wed Dec 16, 2026; Section 3, done Sat Dec 19, 2026; Section 4, done Sun Dec 20, 2026).
-    const SEED_DATES = ["2026-12-16", "2026-12-16", "2026-12-19", "2026-12-20"];
+    // Sections already finished before this page existed (Sections 1-2, done Wed Dec 16, 2026; Section 3, done Sat Dec 19, 2026; Section 4, done Sun Dec 20, 2026; Section 6, done Tue Dec 22, 2026). Section 5 is not finished yet.
+    const SEED_DATES = ["2026-12-16", "2026-12-16", "2026-12-19", "2026-12-20", null, "2026-12-22"];
     const STORAGE_KEY = "brick-by-brick-webdev";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -858,9 +858,14 @@
         if (!raw) return seed();
         const data = JSON.parse(raw);
         if (!data || typeof data.count !== "number" || !Array.isArray(data.dates)) return seed();
+        if (data.version === 2) {
+          const dates = data.dates.map(cleanDate);
+          return { count: clampCount(dates.filter(Boolean).length), dates };
+        }
+        // Older saves laid bricks 1..count in order, even when a date was missing.
         const count = clampCount(data.count);
-        const dates = data.dates.slice(0, count).map(cleanDate);
-        while (dates.length < count) dates.push(null);
+        const dates = data.dates.slice(0, count).map((value) => cleanDate(value) || "undated");
+        while (dates.length < count) dates.push("undated");
         return { count, dates };
       } catch (error) {
         return seed();
@@ -868,13 +873,37 @@
     }
 
     function seed() {
-      return { count: SEED_DATES.length, dates: SEED_DATES.slice() };
+      const dates = SEED_DATES.slice();
+      return { count: dates.filter(Boolean).length, dates: dates };
+    }
+
+    function isLaid(day) {
+      return Boolean(state.dates[day - 1]);
+    }
+
+    function laidCount() {
+      return state.dates.filter(Boolean).length;
+    }
+
+    function highestLaid() {
+      let highest = 0;
+      state.dates.forEach((date, index) => {
+        if (date) highest = index + 1;
+      });
+      return highest;
+    }
+
+    function nextSection() {
+      for (let day = 1; day <= TOTAL; day += 1) {
+        if (!state.dates[day - 1]) return day;
+      }
+      return TOTAL + 1;
     }
 
     function save() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          version: 1,
+          version: 2,
           count: state.count,
           dates: state.dates
         }));
@@ -888,22 +917,29 @@
       return Math.max(0, Math.min(TOTAL, Math.floor(value)));
     }
 
+    function isDate(value) {
+      return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+    }
+
     function cleanDate(value) {
-      return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
+      if (value === "undated") return "undated";
+      return isDate(value) ? value : null;
     }
 
     function layBrick() {
-      if (busy || state.count >= TOTAL) return;
-      state.count += 1;
-      state.dates.push(todayISO());
+      if (busy || laidCount() >= TOTAL) return;
+      const day = nextSection();
+      while (state.dates.length < day) state.dates.push(null);
+      state.dates[day - 1] = todayISO();
+      state.count = laidCount();
       save();
-      paint({ animateDay: state.count });
+      paint({ animateDay: day });
       layout();
       if (state.count === TOTAL) {
         announce("Tower complete.");
         if (!reduceMotion) celebrate();
       } else {
-        announce("Laid section " + state.count + ". " + (TOTAL - state.count) + " bricks to complete the tower.");
+        announce("Laid section " + day + ". " + (TOTAL - state.count) + " bricks to complete the tower.");
       }
     }
 
@@ -913,7 +949,7 @@
       const raw = dayInput.value.trim();
       const parsed = Number(raw);
       if (raw === "" || Number.isNaN(parsed)) {
-        dayInput.value = String(state.count);
+        dayInput.value = String(highestLaid());
         return;
       }
       setCurrentDay(parsed);
@@ -922,10 +958,13 @@
     function setCurrentDay(value) {
       if (busy) return;
       const next = clampCount(value);
-      const previous = state.count;
-      if (next < previous) state.dates = state.dates.slice(0, next);
-      while (state.dates.length < next) state.dates.push(null);
-      state.count = next;
+      const previous = highestLaid();
+      state.dates = state.dates.slice(0, next);
+      while (state.dates.length < next) state.dates.push(todayISO());
+      for (let i = 0; i < next; i += 1) {
+        if (!state.dates[i]) state.dates[i] = todayISO();
+      }
+      state.count = laidCount();
       save();
       paint();
       layout();
@@ -939,12 +978,13 @@
     }
 
     function undoBrick() {
-      if (busy || state.count <= 0) return;
-      const day = state.count;
+      if (busy || highestLaid() <= 0) return;
+      const day = highestLaid();
       const brick = pyramidEl.querySelector('.brick[data-day="' + day + '"]');
       const finish = () => {
-        state.count -= 1;
-        state.dates.pop();
+        state.dates[day - 1] = null;
+        while (state.dates.length && !state.dates[state.dates.length - 1]) state.dates.pop();
+        state.count = laidCount();
         save();
         busy = false;
         paint();
@@ -973,18 +1013,18 @@
     function paint(options) {
       const animateDay = options && options.animateDay;
       hideTip();
-      if (state.count < TOTAL) motesEl.replaceChildren();
-      document.body.classList.toggle("complete", state.count === TOTAL);
-      document.body.dataset.count = String(state.count);
-      subtitleEl.textContent = subtitle(state.count);
-      bannerEl.hidden = state.count < TOTAL;
-      pyramidEl.setAttribute("aria-label", state.count + " of " + TOTAL + " bricks laid");
+      if (laidCount() < TOTAL) motesEl.replaceChildren();
+      document.body.classList.toggle("complete", laidCount() === TOTAL);
+      document.body.dataset.count = String(laidCount());
+      subtitleEl.textContent = subtitle(laidCount(), highestLaid());
+      bannerEl.hidden = laidCount() < TOTAL;
+      pyramidEl.setAttribute("aria-label", laidCount() + " of " + TOTAL + " bricks laid");
 
       pyramidEl.querySelectorAll(".brick").forEach((el) => {
         const day = Number(el.dataset.day);
-        const laid = day <= state.count;
+        const laid = isLaid(day);
         el.classList.toggle("laid", laid);
-        el.classList.toggle("newest", state.count > 0 && day === state.count);
+        el.classList.toggle("newest", highestLaid() > 0 && day === highestLaid());
         el.classList.remove("removing");
         const tip = tipForDay(day);
         el.dataset.tip = tip;
@@ -999,22 +1039,22 @@
       });
 
       renderStats();
-      layBtn.disabled = busy || state.count >= TOTAL;
-      undoBtn.disabled = busy || state.count <= 0;
+      layBtn.disabled = busy || laidCount() >= TOTAL;
+      undoBtn.disabled = busy || highestLaid() <= 0;
       setBtn.disabled = busy;
       dayInput.disabled = busy;
-      if (document.activeElement !== dayInput) dayInput.value = String(state.count);
-      layBtn.textContent = state.count >= TOTAL ? "TOWER COMPLETE" : "I FINISHED A SECTION";
+      if (document.activeElement !== dayInput) dayInput.value = String(highestLaid());
+      layBtn.textContent = laidCount() >= TOTAL ? "TOWER COMPLETE" : "I FINISHED A SECTION";
     }
 
     function renderStats() {
-      const left = TOTAL - state.count;
-      const next = state.count >= TOTAL ? "Done" : "Section " + (state.count + 1);
-      const row = "Row " + currentRow(state.count) + " of " + brickRowCount;
+      const left = TOTAL - laidCount();
+      const next = laidCount() >= TOTAL ? "Done" : "Section " + nextSection();
+      const row = "Row " + currentRow(highestLaid()) + " of " + brickRowCount;
       const streak = streakLabel(state.dates);
       const last = lastLaidLabel();
       const rows = [
-        [iconBrick(), "Sections done: " + state.count],
+        [iconBrick(), "Sections done: " + laidCount()],
         [iconBook(), "Next up: " + next],
         [iconFlame(), "Daily streak: " + streak.text, streak.title],
         [iconPin(), row],
@@ -1032,12 +1072,12 @@
       });
     }
 
-    function subtitle(count) {
+    function subtitle(count, highest) {
       const left = TOTAL - count;
       const words = left === 1
         ? "1 BRICK TO COMPLETE THE TOWER"
         : left + " BRICKS TO COMPLETE THE TOWER";
-      return "SECTION " + count + " OF 29 · " + words;
+      return "SECTION " + highest + " OF 29 · " + words;
     }
 
     function currentRow(count) {
@@ -1049,22 +1089,23 @@
     }
 
     function tipForDay(day) {
-      if (day > state.count) return "Section " + day + ", not laid yet";
+      if (!isLaid(day)) return "Section " + day + ", not laid yet";
       const iso = state.dates[day - 1];
-      if (!iso) return "Section " + day;
+      if (!isDate(iso)) return "Section " + day;
       return "Section " + day + ", laid " + prettyDate(iso);
     }
 
     function lastLaidLabel() {
-      for (let i = state.dates.length - 1; i >= 0; i -= 1) {
-        if (state.dates[i]) return prettyDate(state.dates[i]);
-      }
-      return "—";
+      let latest = null;
+      state.dates.forEach((iso) => {
+        if (isDate(iso) && (!latest || iso > latest)) latest = iso;
+      });
+      return latest ? prettyDate(latest) : "—";
     }
 
     function streakLabel(dates) {
       const title = "Calendar days in a row with a section logged.";
-      const days = new Set(dates.filter(Boolean));
+      const days = new Set(dates.filter(isDate));
       if (!days.size) return { text: "0", title: title };
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -1156,7 +1197,7 @@
       const gap = availW < 460 ? 2 : 3;
       let bw = Math.floor((availW - gap * (cols - 1)) / cols);
       let bh = Math.max(8, Math.round(bw * 0.46));
-      const bannerSpace = state.count === TOTAL ? 52 : 0;
+      const bannerSpace = laidCount() === TOTAL ? 52 : 0;
       const statsSpace = narrow ? statsEl.offsetHeight + 16 : 0;
       const used = header.offsetHeight + actions.offsetHeight + statsSpace + bannerSpace + 48;
       const availH = window.innerHeight - used;
