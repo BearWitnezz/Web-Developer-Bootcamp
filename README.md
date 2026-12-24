@@ -23,4 +23,5 @@ One brick for every course section of The Web Developer Bootcamp:
 | 2 | How the web works: internet, HTTP, clients/servers, front end vs back end, HTML/CSS/JS roles | Done |
 | 3 | HTML: The Essentials | Done |
 | 4 | HTML: Next Steps & Semantics | Done |
+| 5 | [HTML: Forms & Tables](section-5/) | Done |
 | 6 | [CSS: The Very Basics](section-6/) | Done |

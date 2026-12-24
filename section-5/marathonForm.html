@@ -1,0 +1,71 @@
+<!-- TODO 1: Page Skeleton & Form Wrapper
+     Set up the HTML boilerplate, title, "Race Registration" heading, and <form>.
+     Nudge: leave action blank for now. -->
+
+<!-- TODO 2: First & Last Name Inputs
+     Add required text inputs for First Name and Last Name, each paired with a label.
+     Nudge: group them in a <div>, match each for/id, and include name. -->
+
+<!-- TODO 3: Race Selection Radio Buttons
+     Add a prompt and three labeled radio buttons (Fun Run 5K, Half Marathon, Full Marathon) so only one can be selected.
+     Nudge: use the same name on all three, give each a unique id and value, and put each pair in a <div>. -->
+
+<!-- TODO 4: Email & Password Inputs
+     Add required email and password inputs with matching labels inside a <div>.
+     Nudge: use the right input type for each so browser email validation kicks in. -->
+
+<!-- TODO 5: Age Group Dropdown
+     Add a labeled <select> menu with a few age-group <option> choices inside a <div>.
+     Nudge: connect the label to the <select> and give every <option> a value. -->
+
+<!-- TODO 6: Register Button & Test
+     Add a submit button, then test clicking every label and submitting blank or invalid fields.
+     Nudge: check the URL after submitting to make sure race sends your value instead of "on". -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Race Registration</title>
+  </head>
+  <body>
+    <h1>Race Registration</h1>
+    <form>
+      <div>
+        <label for="first">First Name</label>
+        <input type="text" name="firstname" id="first" required />
+        <label for="last">Last Name</label>
+        <input type="text" name="lastname" id="last" required />
+      </div>
+      <p>Select a Race:</p>
+      <div>
+        <input type="radio" name="race" id="fun" value="funrun" />
+        <label for="fun">Fun Run 5k</label>
+      </div>
+      <div>
+        <input type="radio" name="race" id="half" value="half" />
+        <label for="half">Half Marathon</label>
+      </div>
+      <div>
+        <input type="radio" name="race" id="full" value="full" />
+        <label for="full">Full Marathon</label>
+      </div>
+      <div>
+        <label for="mail">Email</label>
+        <input type="email" name="mail" id="mail" required />
+        <label for="pass">Password</label>
+        <input type="password" name="pass" id="pass" required />
+      </div>
+      <div>
+        <label for="choice">Select Age Group</label>
+        <select name="choice" id="choice">
+          <option value="under18">Under 18</option>
+          <option value="18-29">18-29</option>
+          <option value="29+">29+</option>
+        </select>
+      </div>
+      <button>Register!</button>
+    </form>
+  </body>
+</html>
