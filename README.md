@@ -25,3 +25,4 @@ One brick for every course section of The Web Developer Bootcamp:
 | 4 | [HTML: Next Steps & Semantics](section-4/) | Done |
 | 5 | [HTML: Forms & Tables](section-5/) | Done |
 | 6 | [CSS: The Very Basics](section-6/) | Done |
+| 7 | [The World of CSS Selectors](section-7/) | Done |
