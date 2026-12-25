@@ -26,3 +26,4 @@ One brick for every course section of The Web Developer Bootcamp:
 | 5 | [HTML: Forms & Tables](section-5/) | Done |
 | 6 | [CSS: The Very Basics](section-6/) | Done |
 | 7 | [The World of CSS Selectors](section-7/) | Done |
+| 8 | [The CSS Box Model](section-8/) | Done |
