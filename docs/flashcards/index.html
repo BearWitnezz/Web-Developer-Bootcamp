@@ -30,7 +30,12 @@ button:focus-visible{outline:2px solid var(--js);outline-offset:2px}
 .scene{width:min(660px,94vw);height:380px;perspective:1400px;cursor:pointer;filter:drop-shadow(0 22px 40px rgba(0,0,0,.5))}
 .card{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
 .card.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:78px 40px 48px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:1.35rem;line-height:1.55;overflow:hidden}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:78px 40px 48px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;font-size:1.35rem;line-height:1.55;overflow:hidden}
+.card-text{flex:1;min-height:0;width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:rgba(74,163,224,.5) transparent}
+.card-text::-webkit-scrollbar{width:6px}
+.card-text::-webkit-scrollbar-track{background:transparent}
+.card-text::-webkit-scrollbar-thumb{background:rgba(74,163,224,.5);border-radius:6px}
+#q,#a{margin:auto 0;width:100%}
 .face::before{content:"";position:absolute;top:0;left:0;right:0;height:40px;background-color:#0a1622;background-image:radial-gradient(circle at 18px 20px,var(--html) 0 5.5px,transparent 6px),radial-gradient(circle at 36px 20px,var(--js) 0 5.5px,transparent 6px),radial-gradient(circle at 54px 20px,#3fb950 0 5.5px,transparent 6px);border-bottom:1px solid var(--line)}
 .face::after{position:absolute;top:8px;left:76px;right:16px;height:24px;line-height:24px;border-radius:12px;background:#122436;border:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--muted);text-align:left;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .front{background:linear-gradient(180deg,#172c42,#122436);border:1px solid var(--line);border-top:3px solid var(--html)}
@@ -73,7 +78,7 @@ pre{background:#0a1622;border:1px solid var(--line);border-left:3px solid var(--
 .miss{background:#0d1d2d;border-left:3px solid var(--html);padding:10px 14px;border-radius:6px;margin:8px 0;line-height:1.5}
 .best{color:var(--muted);font-family:var(--mono);font-size:.72rem;margin-left:6px}
 .days button.on .best{color:#dbeafe}
-@media (max-width:520px){h1{font-size:1.55rem}.face{font-size:1.15rem;padding:80px 20px 46px}.quiz{padding:60px 16px 20px}.face::after,.quiz::after{left:70px}}
+@media (max-width:520px){h1{font-size:1.55rem}.face{font-size:1.15rem;padding:80px 22px 46px 20px}.quiz{padding:60px 16px 20px}.face::after,.quiz::after{left:70px}}
 </style></head><body>
 <div class="brand"><b>&lt;html&gt;</b> <u>css</u> <i>js</i> · web dev study</div>
 <h1>Web Developer Bootcamp <span>Study Deck</span></h1>
@@ -81,9 +86,9 @@ pre{background:#0a1622;border:1px solid var(--line);border-left:3px solid var(--
 <div class="tabs"><button id="tabF" class="on" onclick="tab('f')">Flashcards</button><button id="tabQ" onclick="tab('q')">Pop Quiz</button></div>
 <div class="days" id="days"></div>
 <div id="flashView">
-<div class="scene" onclick="flip()"><div class="card" id="card">
-  <div class="face front"><div class="tag" id="tagF"></div><div id="q"></div><div class="hint">Question</div></div>
-  <div class="face back"><div class="tag" id="tagB"></div><div id="a"></div><div class="hint">Answer</div></div>
+<div class="scene" id="scene"><div class="card" id="card">
+  <div class="face front"><div class="tag" id="tagF"></div><div class="card-text"><div id="q"></div></div><div class="hint">Question</div></div>
+  <div class="face back"><div class="tag" id="tagB"></div><div class="card-text"><div id="a"></div></div><div class="hint">Answer</div></div>
 </div></div>
 <div class="controls">
   <button onclick="move(-1)">&larr; Prev</button>
@@ -114,12 +119,17 @@ function buildDays(){const d=document.getElementById('days');d.innerHTML='';
   b.onclick=()=>{if(key==='all'){sel=new Set(['all'])}else{sel.delete('all');sel.has(key)?sel.delete(key):sel.add(key);if(!sel.size)sel.add('all')}buildDays();load()};d.appendChild(b)};
  mk('All sections','all');DECKS.forEach(x=>mk('Section '+x.section,x.section));}
 function load(){list=[];DECKS.forEach(x=>{if(sel.has('all')||sel.has(x.section))x.cards.forEach(c=>list.push({section:x.section,q:c[0],a:c[1]}))});i=0;show();}
-function show(){const c=document.getElementById('card');c.classList.remove('flipped');
+function resetCardScroll(){document.querySelectorAll('.card-text').forEach(el=>{el.scrollTop=0})}
+function show(){const c=document.getElementById('card');c.classList.remove('flipped');resetCardScroll();
  if(!list.length){q.innerHTML='Decks appear as you finish sections<br><span style="font-size:.85em;color:var(--muted)">Your flashcards for each section will show up here.</span>';a.innerHTML='Decks appear as you finish sections';tagF.textContent=tagB.textContent='';count.textContent='';bar.style.width='0%';done.textContent='';return}
- const k=list[i];setTimeout(()=>{a.innerHTML=fmt(k.a)},150);q.innerHTML=fmt(k.q);
+ const k=list[i];setTimeout(()=>{a.innerHTML=fmt(k.a);resetCardScroll()},150);q.innerHTML=fmt(k.q);
  tagF.textContent=tagB.textContent='Section '+k.section;
  count.textContent=`Card ${i+1} of ${list.length}`;bar.style.width=((i+1)/list.length*100)+'%';upd();}
-function flip(){const c=document.getElementById('card');c.classList.toggle('flipped');if(c.classList.contains('flipped')&&list.length){seen.add(ck(list[i]));upd()}}
+function flip(){const c=document.getElementById('card');c.classList.toggle('flipped');resetCardScroll();if(c.classList.contains('flipped')&&list.length){seen.add(ck(list[i]));upd()}}
+let cardTouchY=0,cardTouchMoved=false;
+scene.addEventListener('touchstart',e=>{cardTouchY=e.changedTouches[0].clientY;cardTouchMoved=false},{passive:true});
+scene.addEventListener('touchmove',e=>{if(Math.abs(e.changedTouches[0].clientY-cardTouchY)>10)cardTouchMoved=true},{passive:true});
+scene.addEventListener('click',()=>{if(cardTouchMoved){cardTouchMoved=false;return}flip()});
 function upd(){done.textContent='Reviewed '+list.filter(k=>seen.has(ck(k))).length+' of '+list.length+' cards (a card counts once you flip it)'}
 function resetDone(){seen=new Set();upd()}
 function markAll(){list.forEach(k=>seen.add(ck(k)));upd()}
