@@ -15,6 +15,12 @@ One brick for every course section of The Web Developer Bootcamp:
 
 [https://bearwitnezz.github.io/Web-Developer-Bootcamp/pyramid/](https://bearwitnezz.github.io/Web-Developer-Bootcamp/pyramid/)
 
+## Checklist
+
+Quick pre-check before finishing any HTML/CSS exercise or rebuild:
+
+[HTML & CSS Wrapper & Marker Checklist (PDF)](checklists/html-css-wrapper-marker-checklist.pdf)
+
 ## Progress
 
 | Section | Topic | Status |
